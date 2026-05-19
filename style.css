@@ -1,0 +1,43 @@
+/*
+Theme Name:         Kadence Child Theme
+Description:        Performance-optimized child theme for Emergency Dental of America.
+Author:             Georgio Harris
+Template:           kadence
+Version:            1.0.0
+Text Domain:        kadence-child-theme
+*/
+
+/* DEVELOPER NOTE: 
+   Keep this file light. Only add global CSS overrides here 
+   to maintain fast load times and high Core Web Vitals scores. 
+*/
+
+/* =========================================================================
+   SPA ROUTER TRANSITION SYSTEM
+   Leverages hardware-accelerated rendering properties for high-performance frames
+   ========================================================================= */
+
+/* The interactive data component card wrapper */
+#response-container {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.25s ease-out, transform 0.25s ease-out;
+    will-change: opacity, transform;
+}
+
+/* The main landing marketing h1 block */
+.eda-main-headline {
+    opacity: 1;
+    transition: opacity 0.18s ease-out;
+    will-change: opacity;
+}
+
+/* Target states invoked cleanly by JavaScript classes */
+.eda-is-hidden {
+    opacity: 0 !important;
+    transform: translateY(-12px) !important;
+}
+
+.eda-fade-out {
+    opacity: 0 !important;
+}
