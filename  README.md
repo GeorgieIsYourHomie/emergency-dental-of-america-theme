@@ -1,11 +1,24 @@
-# 🦷 Emergency Dental of America - Core App Layer Architecture
+# 🦷 Emergency Dental of America - Frontend Engine
 
-Central engineering documentation ledger for child theme data-pipelines and async layout routing events.
+A lightweight, high-performance child theme extension that creates a fast, app-like experience using native WordPress capabilities. It completely avoids heavy transition libraries or bloated page refreshes.
 
-## ⚙️ Asynchronous Transit Control Pipeline
+## 🚀 Core Architecture
 
-To optimize site performance and protect page-speed metrics across our multi-location system, routing operations avoid traditional browser cycles:
+Instead of reloading the entire webpage when a user changes options, the theme uses native **Asynchronous JavaScript** to fetch data in the background and update the page instantly.
 
-1.  **Server Hook System:** `/snippets/ajax-routing.php` exposes localized endpoints mapped via `wp_ajax` action pipelines.
-2.  **Client Transition Interface:** `/assets/js/ajax-router.js` interceptor engines process user navigation choices asynchronously.
-3.  **Layout Mutation Point:** Elements requesting instant background content swops must look for and attach directly to the main DOM container ID: `#swup`.
+1. **Initial Server Load:** Custom WordPress shortcodes (`/snippets/custom-shortcodes.php`) serve optimized, dynamic content right from the database on the very first page load.
+2. **Clinic Data Switcher (`/assets/js/clinic-data-switcher.js`):** Listens to the location dropdown picker, triggers a smooth CSS opacity transition, requests field data asynchronously via the native WordPress REST API (`/wp-json/wp/v2/clinics`), updates the content, and pushes the new clinic folder structure to the browser address bar.
+3. **Persona Marketing Router (`/assets/js/persona-router.js`):** Listens to ad campaign tracking selectors, alters marketing headlines and hero image assets matching Google Ads intents on the fly, and updates URL parameters (`?persona=`) without breaking the active location route paths.
+
+## 🛠️ Key DOM Integration Points
+
+To keep things working seamlessly when updating layouts or styles, look for these specific selectors:
+
+* **Interactive Inputs (Targeted by ID):**
+    * `#eda-location-picker` - The master location dropdown list selector.
+    * `#eda-persona-picker` - The ad campaign audience segment selector.
+    * `#response-container` - The visual card component shell that fades out and handles data transitions.
+* **Data Presentation Targets (Targeted by Class):**
+    * `.eda-main-headline` / `.eda-main-subheadline` - Content headers updated by the marketing persona script.
+    * `.eda-persona-image img` - The main header image block managed by the persona engine.
+    * `.eda-dynamic-title` / `.eda-phone-number-target` / `.eda-address-box` / `.eda-hours-list` - Data containers wiped and rewritten on demand by the location switcher.
