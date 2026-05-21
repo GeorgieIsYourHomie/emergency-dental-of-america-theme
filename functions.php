@@ -1,25 +1,21 @@
 <?php
-// ENQUEUE THEME SCRIPTS & STYLES
+// * ENQUEUE THEME SCRIPTS & STYLES
 // Manages the compilation, dependencies, and execution order of static client assets.
 
-// Pull in our custom data plugs for initial server-side rendering
-// require_once get_stylesheet_directory() . '/snippets/custom-shortcodes.php';
+// Pull in backend files
+require_once get_stylesheet_directory() . '/snippets/clinic-location-shortcodes.php';
+require_once get_stylesheet_directory() . '/snippets/clinic-location-api-modifier.php';
 
 function emergency_dental_child_enqueue_assets() {
     $theme_version = wp_get_theme()->get('Version');
 
     // 1. Enqueue Child Theme Stylesheet
-    wp_enqueue_style( 
-        'kadence-child-style', 
-        get_stylesheet_uri(), 
-        array(), 
-        $theme_version 
-    );
+    wp_enqueue_style('kadence-child-style', get_stylesheet_uri(), array(), $theme_version);
 
-    // 2. Enqueue Clinic Data Switcher (Handles dropdown location updates)
+    // 2. Enqueue Clinic Location Display Manager (Handles local user dropdown changes)
     wp_enqueue_script(
-        'eda-clinic-data-switcher',
-        get_stylesheet_directory_uri() . '/assets/js/clinic-data-switcher.js',
+        'eda-clinic-location-display-manager',
+        get_stylesheet_directory_uri() . '/assets/js/clinic-location-display-manager.js',
         array(), 
         $theme_version,
         true 
